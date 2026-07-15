@@ -1,0 +1,29 @@
+[
+    {
+        "sport": "Football",
+        "competition": "FIFA World Cup",
+        "title": "England vs Argentina",
+        "type": "Match",
+        "start_time": "2026-07-16T00:30:00+05:30",
+        "location": "Unknown Venue",
+        "status": "TIMED"
+    },
+    {
+        "sport": "Football",
+        "competition": "FIFA World Cup",
+        "title": "France vs TBD",
+        "type": "Match",
+        "start_time": "2026-07-19T02:30:00+05:30",
+        "location": "Unknown Venue",
+        "status": "TIMED"
+    },
+    {
+        "sport": "Football",
+        "competition": "FIFA World Cup",
+        "title": "Spain vs TBD",
+        "type": "Match",
+        "start_time": "2026-07-20T00:30:00+05:30",
+        "location": "Unknown Venue",
+        "status": "TIMED"
+    }
+]

@@ -1,0 +1,254 @@
+[
+    {
+        "sport": "Formula 1",
+        "competition": "Belgian Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-07-18T19:30:00+05:30",
+        "location": "Circuit de Spa-Francorchamps",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Belgian Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-07-19T18:30:00+05:30",
+        "location": "Circuit de Spa-Francorchamps",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Hungarian Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-07-25T19:30:00+05:30",
+        "location": "Hungaroring",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Hungarian Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-07-26T18:30:00+05:30",
+        "location": "Hungaroring",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Dutch Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-08-22T19:30:00+05:30",
+        "location": "Circuit Park Zandvoort",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Dutch Grand Prix",
+        "title": "Sprint",
+        "type": "Sprint",
+        "start_time": "2026-08-22T15:30:00+05:30",
+        "location": "Circuit Park Zandvoort",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Dutch Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-08-23T18:30:00+05:30",
+        "location": "Circuit Park Zandvoort",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Italian Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-09-05T19:30:00+05:30",
+        "location": "Autodromo Nazionale di Monza",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Italian Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-09-06T18:30:00+05:30",
+        "location": "Autodromo Nazionale di Monza",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Spanish Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-09-12T19:30:00+05:30",
+        "location": "Madring",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Spanish Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-09-13T18:30:00+05:30",
+        "location": "Madring",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Azerbaijan Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-09-25T17:30:00+05:30",
+        "location": "Baku City Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Azerbaijan Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-09-26T16:30:00+05:30",
+        "location": "Baku City Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Singapore Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-10-10T18:30:00+05:30",
+        "location": "Marina Bay Street Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Singapore Grand Prix",
+        "title": "Sprint",
+        "type": "Sprint",
+        "start_time": "2026-10-10T14:30:00+05:30",
+        "location": "Marina Bay Street Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Singapore Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-10-11T17:30:00+05:30",
+        "location": "Marina Bay Street Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "United States Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-10-25T02:30:00+05:30",
+        "location": "Circuit of the Americas",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "United States Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-10-26T01:30:00+05:30",
+        "location": "Circuit of the Americas",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Mexico City Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-11-01T02:30:00+05:30",
+        "location": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Mexico City Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-11-02T01:30:00+05:30",
+        "location": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Brazilian Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-11-07T23:30:00+05:30",
+        "location": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Brazilian Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-11-08T22:30:00+05:30",
+        "location": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Las Vegas Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-11-21T09:30:00+05:30",
+        "location": "Las Vegas Strip Street Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Las Vegas Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-11-22T09:30:00+05:30",
+        "location": "Las Vegas Strip Street Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Qatar Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-11-28T23:30:00+05:30",
+        "location": "Losail International Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Qatar Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-11-29T21:30:00+05:30",
+        "location": "Losail International Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Abu Dhabi Grand Prix",
+        "title": "Qualifying",
+        "type": "Qualifying",
+        "start_time": "2026-12-05T19:30:00+05:30",
+        "location": "Yas Marina Circuit",
+        "status": "Upcoming"
+    },
+    {
+        "sport": "Formula 1",
+        "competition": "Abu Dhabi Grand Prix",
+        "title": "Race",
+        "type": "Race",
+        "start_time": "2026-12-06T18:30:00+05:30",
+        "location": "Yas Marina Circuit",
+        "status": "Upcoming"
+    }
+]
