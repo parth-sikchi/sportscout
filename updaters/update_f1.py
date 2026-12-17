@@ -1,8 +1,10 @@
 import urllib.request
 import json
-import os
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+
+from data.metadata.event_metadata import EVENT_METADATA
+
 IST = timezone(timedelta(hours=5, minutes=30))
 
 YEAR = 2026
@@ -24,6 +26,8 @@ def parse_ist(date, time):
 
 
 def make_event(competition, session_type, dt, location):
+    metadata = EVENT_METADATA["Formula 1"][session_type]
+
     return {
         "sport": "Formula 1",
         "competition": competition,
@@ -31,7 +35,8 @@ def make_event(competition, session_type, dt, location):
         "type": session_type,
         "start_time": dt.isoformat(),
         "location": location,
-        "status": "Upcoming"
+        "status": "Upcoming",
+        **metadata
     }
 
 
