@@ -16,8 +16,8 @@ This matrix records the sources currently used or investigated for SportScout. â
 ## Current implementation notes
 
 - The runtime reads local JSON, so it can display already-saved data without calling a provider.
-- `updaters/update_all.py` currently runs only the Formula 1 and football updaters. Cricket is not part of the unified schedule.
-- Football and F1 event files use `location`; cricket uses `venue`. Cricket also currently writes naive `dateTimeGMT` values, so its timestamps need normalization before combining with timezone-aware schedule events.
+- `updaters/update_all.py` runs the Formula 1, football and cricket updaters. All three write the normalized schema described in the README (UTC times, `venue`, normalized `status`).
+- Cricket's saved snapshot predates the fixed name parser, so some older rows have the stage and competition swapped. The next cricket refresh replaces them.
 - `data/` is the local snapshot, not evidence that a provider currently offers a complete or fresh schedule.
 
 ## Evaluation rule

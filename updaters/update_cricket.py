@@ -1,86 +1,95 @@
-import json
-import os
+"""Cricket matches from CricAPI.
+
+Experimental: ``currentMatches`` returns recent and ongoing matches, not a
+future fixture list. See docs/SPORT_DATA_SOURCES.md.
+"""
+
 import requests
-import sys
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from dotenv import load_dotenv
-from data.metadata.event_metadata import EVENT_METADATA
+try:
+    from updaters import _bootstrap  # noqa: F401
+except ImportError:
+    import _bootstrap  # noqa: F401
 
-load_dotenv()
+from core.durations import EVENT_METADATA
+from core.event import make_event, parse_time
+from core.settings import get_key
+from core.storage import save_events
 
-API_KEY = os.getenv("CRICKET_API_KEY")
+KEY = "cricket"
+SPORT = "Cricket"
+SOURCE = "cricapi"
+API_KEY_NAME = "CRICKET_API_KEY"
 URL = "https://api.cricapi.com/v1/currentMatches"
 
-PARAMS = {
-    "apikey": API_KEY,
-    "offset": 0
-}
+
+def split_name(name):
+    """'A vs B, 10th Match, Some Series 2026' -> (stage, competition).
+
+    Series names can contain commas, so everything after the stage is
+    the competition.
+    """
+    parts = [p.strip() for p in name.split(",")]
+    if len(parts) >= 3:
+        return parts[1], ", ".join(parts[2:])
+    if len(parts) == 2:
+        return None, parts[1]
+    return None, name
 
 
-def normalize_match(match):
-    name_parts = [part.strip() for part in match["name"].split(",")]
+def status_of(match):
+    if match.get("matchEnded"):
+        return "finished"
+    if match.get("matchStarted"):
+        return "live"
+    return "scheduled"
 
-    competition = None
-    stage = None
 
-    if len(name_parts) >= 3:
-        stage = name_parts[1]
-        competition = name_parts[2]
-    elif len(name_parts) == 2:
-        competition = name_parts[1]
-
+def match_event(match):
     event_type = match["matchType"].upper()
-
-    if event_type not in EVENT_METADATA["Cricket"]:
+    if event_type not in EVENT_METADATA[SPORT]:
         return None
 
-    metadata = EVENT_METADATA["Cricket"][event_type]
+    stage, competition = split_name(match["name"])
+    teams = match.get("teams") or []
+    title = " vs ".join(teams) if len(teams) == 2 else match["name"].split(",")[0]
 
-    return {
-        "sport": "Cricket",
-        "competition": competition,
-        "title": " vs ".join(match["teams"]),
-        "type": event_type,
-        "stage": stage,
-        "start_time": match["dateTimeGMT"],
-        "venue": match["venue"],
-        "status": match["status"],
-        "event_started": match["matchStarted"],
-        "event_ended": match["matchEnded"],
-        **metadata
-    }
+    return make_event(
+        sport=SPORT,
+        competition=competition,
+        title=title,
+        type=event_type,
+        start_time=parse_time(match["dateTimeGMT"]),  # GMT without offset
+        source=SOURCE,
+        source_id=match["id"],
+        stage=stage,
+        venue=match.get("venue"),
+        status=status_of(match),
+        status_detail=match.get("status"),
+    )
 
 
-def update_cricket():
-    response = requests.get(URL, params=PARAMS)
+def fetch():
+    api_key = get_key(API_KEY_NAME)
+    if not api_key:
+        raise RuntimeError(f"{API_KEY_NAME} is not set (add it to .env)")
+
+    response = requests.get(URL, params={"apikey": api_key, "offset": 0}, timeout=15)
     response.raise_for_status()
 
-    data = response.json()
-
     events = []
-
-    for match in data["data"]:
-        event = normalize_match(match)
-
+    for match in response.json().get("data", []):
+        event = match_event(match)
         if event:
             events.append(event)
+    return events
 
-    with open("data/cricket.json", "w", encoding="utf-8") as f:
-        json.dump(events, f, indent=4)
 
-    print(f"Saved {len(events)} cricket events.\n")
-
-    print("Live / Ongoing Matches:")
-    for event in events:
-        if not event["event_ended"]:
-            print(
-                f"{event['title']} | "
-                f"{event['competition']} | "
-                f"{event['type']} | "
-                f"{event['status']}"
-            )
+def update():
+    events = fetch()
+    save_events(KEY, SPORT, SOURCE, events)
+    return events
 
 
 if __name__ == "__main__":
-    update_cricket()
+    print(f"Saved {len(update())} cricket events.")

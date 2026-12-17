@@ -1,95 +1,80 @@
-import urllib.request
-import json
-from datetime import datetime, timezone, timedelta
-from pathlib import Path
+"""Formula 1 sessions from the Jolpica (Ergast-compatible) API."""
 
-from data.metadata.event_metadata import EVENT_METADATA
+import requests
 
-IST = timezone(timedelta(hours=5, minutes=30))
+try:
+    from updaters import _bootstrap  # noqa: F401
+except ImportError:
+    import _bootstrap  # noqa: F401
 
-YEAR = 2026
-URL = f"https://api.jolpi.ca/ergast/f1/{YEAR}/races"
+from datetime import datetime, timezone
 
+from core.event import make_event, parse_time
+from core.storage import save_events
 
-def parse_ist(date, time):
-    if not time:
-        return None
+KEY = "f1"
+SPORT = "Formula 1"
+SOURCE = "jolpica"
+URL = "https://api.jolpi.ca/ergast/f1/{year}/races/"
 
-    dt = datetime.strptime(
-        f"{date} {time}",
-        "%Y-%m-%d %H:%M:%SZ"
-    )
-
-    return dt.replace(
-        tzinfo=timezone.utc
-    ).astimezone(IST)
-
-
-def make_event(competition, session_type, dt, location):
-    metadata = EVENT_METADATA["Formula 1"][session_type]
-
-    return {
-        "sport": "Formula 1",
-        "competition": competition,
-        "title": session_type,
-        "type": session_type,
-        "start_time": dt.isoformat(),
-        "location": location,
-        "status": "Upcoming",
-        **metadata
-    }
+# Ergast session keys, in weekend order, and the names we store.
+SESSIONS = [
+    ("Qualifying", "Qualifying"),
+    ("Sprint", "Sprint"),
+]
 
 
-with urllib.request.urlopen(URL) as response:
-    races = json.loads(response.read())["MRData"]["RaceTable"]["Races"]
+def fetch_season(year):
+    response = requests.get(URL.format(year=year), params={"limit": 100}, timeout=15)
+    response.raise_for_status()
+    return response.json()["MRData"]["RaceTable"]["Races"]
 
-events = []
-now = datetime.now(IST)
 
-for race in races:
-
-    competition = race["raceName"]
-    location = race["Circuit"]["circuitName"]
-
+def race_events(race, now):
     sessions = []
+    for api_key, name in SESSIONS:
+        if api_key in race:
+            sessions.append((name, race[api_key]))
+    sessions.append(("Race", {"date": race["date"], "time": race.get("time")}))
 
-    if "Qualifying" in race:
-        sessions.append(("Qualifying", race["Qualifying"]))
+    events = []
+    for name, session in sessions:
+        if not session.get("time"):
+            continue  # time not announced yet
 
-    if "Sprint" in race:
-        sessions.append(("Sprint", race["Sprint"]))
-
-    sessions.append((
-        "Race",
-        {
-            "date": race["date"],
-            "time": race.get("time")
-        }
-    ))
-
-    for session_type, session in sessions:
-
-        dt = parse_ist(
-            session["date"],
-            session.get("time")
-        )
-
-        if dt and dt > now:
-            events.append(
-                make_event(
-                    competition,
-                    session_type,
-                    dt,
-                    location
-                )
+        start = parse_time(f"{session['date']}T{session['time']}")
+        events.append(
+            make_event(
+                sport=SPORT,
+                competition=race["raceName"],
+                title=f"{race['raceName']} {name}",
+                type=name,
+                start_time=start,
+                source=SOURCE,
+                source_id=f"{race['season']}-{race['round']}-{name.lower()}",
+                stage=f"Round {race['round']}",
+                venue=race["Circuit"]["circuitName"],
+                status="finished" if start < now else "scheduled",
             )
+        )
+    return events
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data"
 
-DATA_DIR.mkdir(exist_ok=True)
+def fetch():
+    """This season and next, so the calendar doesn't go empty in winter."""
+    now = datetime.now(timezone.utc)
+    events = []
+    for year in (now.year, now.year + 1):
+        for race in fetch_season(year):
+            events.extend(race_events(race, now))
+    return events
 
-with open(DATA_DIR / "f1.json", "w", encoding="utf-8") as f:
-    json.dump(events, f, indent=4)
 
-print(f"Saved {len(events)} Formula 1 events.")
+def update():
+    events = fetch()
+    save_events(KEY, SPORT, SOURCE, events)
+    return events
+
+
+if __name__ == "__main__":
+    print(f"Saved {len(update())} Formula 1 events.")

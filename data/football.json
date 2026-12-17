@@ -1,29 +1,43 @@
-[
+{
+  "sport": "Football",
+  "source": "football-data",
+  "fetched_at": "2026-12-17T12:13:39+00:00",
+  "events": [
     {
-        "sport": "Football",
-        "competition": "FIFA World Cup",
-        "title": "England vs Argentina",
-        "type": "Match",
-        "start_time": "2026-07-16T00:30:00+05:30",
-        "location": "Unknown Venue",
-        "status": "TIMED"
+      "id": "football-data:7f6b42b0696a",
+      "sport": "Football",
+      "competition": "FIFA World Cup",
+      "title": "England vs Argentina",
+      "type": "Match",
+      "start_time": "2026-07-15T19:00:00+00:00",
+      "status": "scheduled",
+      "source": "football-data",
+      "estimated_end": "2026-07-15T21:00:00+00:00",
+      "status_detail": "TIMED"
     },
     {
-        "sport": "Football",
-        "competition": "FIFA World Cup",
-        "title": "France vs TBD",
-        "type": "Match",
-        "start_time": "2026-07-19T02:30:00+05:30",
-        "location": "Unknown Venue",
-        "status": "TIMED"
+      "id": "football-data:a12b747019a2",
+      "sport": "Football",
+      "competition": "FIFA World Cup",
+      "title": "France vs TBD",
+      "type": "Match",
+      "start_time": "2026-07-18T21:00:00+00:00",
+      "status": "scheduled",
+      "source": "football-data",
+      "estimated_end": "2026-07-18T23:00:00+00:00",
+      "status_detail": "TIMED"
     },
     {
-        "sport": "Football",
-        "competition": "FIFA World Cup",
-        "title": "Spain vs TBD",
-        "type": "Match",
-        "start_time": "2026-07-20T00:30:00+05:30",
-        "location": "Unknown Venue",
-        "status": "TIMED"
+      "id": "football-data:112ce6aae755",
+      "sport": "Football",
+      "competition": "FIFA World Cup",
+      "title": "Spain vs TBD",
+      "type": "Match",
+      "start_time": "2026-07-19T19:00:00+00:00",
+      "status": "scheduled",
+      "source": "football-data",
+      "estimated_end": "2026-07-19T21:00:00+00:00",
+      "status_detail": "TIMED"
     }
-]
+  ]
+}
